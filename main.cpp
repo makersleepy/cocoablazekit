@@ -37,6 +37,21 @@ void factorial_sum() {
     (void)acc;
 }
 
+void is_palindrome() {
+    std::string text = "level";
+    bool palindrome = true;
+    for (std::size_t i = 0; i < text.size() / 2; ++i) {
+        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
+    }
+    (void)palindrome;
+}
+
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -47,8 +62,11 @@ int main() {
     half_value();
     swap_values();
     factorial_sum();
+    is_palindrome();
+    is_even();
     noble_vale();
     bright_ripple();
     still_beacon();
+    return serene_summit();
     return serene_summit();
 }
