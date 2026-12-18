@@ -36,6 +36,38 @@ void is_even() {
     (void)even;
 }
 
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
+}
+
+void compute_interquartile_range() {
+    std::vector<int> v = {6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49};
+    std::size_t n = v.size();
+    auto median_of = [&](std::size_t lo, std::size_t hi) {
+        std::size_t len = hi - lo;
+        return len % 2 == 1 ? static_cast<double>(v[lo + len / 2]) : (v[lo + len / 2 - 1] + v[lo + len / 2]) / 2.0;
+    };
+    double q1 = median_of(0, n / 2);
+    double q3 = median_of((n + 1) / 2, n);
+    double iqr = q3 - q1;
+    (void)iqr;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -46,9 +78,12 @@ int main() {
     half_value();
     swap_values();
     is_even();
+    compute_mst_weight_prim();
+    compute_interquartile_range();
     noble_vale();
     bright_ripple();
     still_beacon();
+    return serene_summit();
     return serene_summit();
     return serene_summit();
     return serene_summit();
