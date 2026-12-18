@@ -36,13 +36,6 @@ void is_even() {
     (void)even;
 }
 
-void factorial_sum() {
-    int acc = 0;
-    int fact = 1;
-    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
-    (void)acc;
-}
-
 void is_palindrome() {
     std::string text = "level";
     bool palindrome = true;
@@ -62,11 +55,11 @@ int main() {
     half_value();
     swap_values();
     is_even();
-    factorial_sum();
     is_palindrome();
     noble_vale();
     bright_ripple();
     still_beacon();
+    return serene_summit();
     return serene_summit();
     return serene_summit();
     return serene_summit();
