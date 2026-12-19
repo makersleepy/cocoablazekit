@@ -97,16 +97,6 @@ void enumerate_submasks_ascending() {
     (void)result;
 }
 
-void find_missing_number_sum() {
-    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
-    long long n = static_cast<long long>(nums.size());
-    long long expected = n * (n + 1) / 2;
-    long long actual = 0;
-    for (int v : nums) actual += v;
-    long long missing = expected - actual;
-    (void)missing;
-}
-
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -121,7 +111,6 @@ int main() {
     compute_bell_number();
     count_matrix_fixed_pattern_matches();
     enumerate_submasks_ascending();
-    find_missing_number_sum();
     noble_vale();
     bright_ripple();
     still_beacon();
