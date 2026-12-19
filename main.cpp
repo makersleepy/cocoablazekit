@@ -68,6 +68,34 @@ void compute_interquartile_range() {
     (void)iqr;
 }
 
+void compute_bell_number() {
+    const int n = 12;
+    long long triangle[n + 1][n + 1] = {};
+    triangle[0][0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        triangle[i][0] = triangle[i - 1][i - 1];
+        for (int j = 1; j <= i; ++j) triangle[i][j] = triangle[i][j - 1] + triangle[i - 1][j - 1];
+    }
+    long long bell = triangle[n][0];
+    (void)bell;
+}
+
+void count_matrix_fixed_pattern_matches() {
+    std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
+    std::vector<std::string> pattern = {"bc", "ca"};
+    int matches = 0;
+    for (std::size_t r = 0; r + pattern.size() <= big.size(); ++r)
+        for (std::size_t c = 0; c + pattern[0].size() <= big[0].size(); ++c) {
+            bool same = true;
+            for (std::size_t pr = 0; pr < pattern.size() && same; ++pr)
+                for (std::size_t pc = 0; pc < pattern[pr].size(); ++pc)
+                    if (big[r + pr][c + pc] != pattern[pr][pc]) { same = false; break; }
+            if (same) matches++;
+        }
+    int result = matches;
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -80,17 +108,10 @@ int main() {
     is_even();
     compute_mst_weight_prim();
     compute_interquartile_range();
+    compute_bell_number();
+    count_matrix_fixed_pattern_matches();
     noble_vale();
     bright_ripple();
     still_beacon();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
-    return serene_summit();
     return serene_summit();
 }
