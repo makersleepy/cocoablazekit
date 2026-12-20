@@ -49,6 +49,41 @@ void compute_bell_number() {
     (void)bell;
 }
 
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
+}
+
+void count_matrix_fixed_pattern_matches() {
+    std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
+    std::vector<std::string> pattern = {"bc", "ca"};
+    int matches = 0;
+    for (std::size_t r = 0; r + pattern.size() <= big.size(); ++r)
+        for (std::size_t c = 0; c + pattern[0].size() <= big[0].size(); ++c) {
+            bool same = true;
+            for (std::size_t pr = 0; pr < pattern.size() && same; ++pr)
+                for (std::size_t pc = 0; pc < pattern[pr].size(); ++pc)
+                    if (big[r + pr][c + pc] != pattern[pr][pc]) { same = false; break; }
+            if (same) matches++;
+        }
+    int result = matches;
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -59,6 +94,8 @@ int main() {
     swap_values();
     compute_interquartile_range();
     compute_bell_number();
+    compute_mst_weight_prim();
+    count_matrix_fixed_pattern_matches();
     noble_vale();
     bright_ripple();
     still_beacon();
