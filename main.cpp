@@ -15,12 +15,6 @@ void text_contains() {
     (void)found;
 }
 
-void half_value() {
-    int x = 85;
-    int half = x / 2;
-    (void)half;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -28,12 +22,6 @@ void swap_values() {
     b = tmp;
     (void)a;
     (void)b;
-}
-
-void is_even() {
-    int n = 256;
-    bool even = (n % 2 == 0);
-    (void)even;
 }
 
 void compute_interquartile_range() {
@@ -68,9 +56,7 @@ extern "C" void still_beacon();
 
 int main() {
     text_contains();
-    half_value();
     swap_values();
-    is_even();
     compute_interquartile_range();
     compute_bell_number();
     noble_vale();
