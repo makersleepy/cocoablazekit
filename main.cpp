@@ -49,25 +49,6 @@ void compute_bell_number() {
     (void)bell;
 }
 
-void compute_mst_weight_prim() {
-    const int n = 5;
-    std::vector<std::vector<int>> w = {
-        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
-    std::vector<int> key(n, 1000);
-    std::vector<bool> in_tree(n, false);
-    key[0] = 0;
-    int total = 0;
-    for (int count = 0; count < n; ++count) {
-        int u = -1;
-        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
-        in_tree[u] = true;
-        total += key[u];
-        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
-    }
-    int result = total;
-    (void)result;
-}
-
 void count_matrix_fixed_pattern_matches() {
     std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
     std::vector<std::string> pattern = {"bc", "ca"};
@@ -104,16 +85,6 @@ void enumerate_submasks_ascending() {
     (void)result;
 }
 
-void find_missing_number_sum() {
-    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
-    long long n = static_cast<long long>(nums.size());
-    long long expected = n * (n + 1) / 2;
-    long long actual = 0;
-    for (int v : nums) actual += v;
-    long long missing = expected - actual;
-    (void)missing;
-}
-
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -124,10 +95,8 @@ int main() {
     swap_values();
     compute_interquartile_range();
     compute_bell_number();
-    compute_mst_weight_prim();
     count_matrix_fixed_pattern_matches();
     enumerate_submasks_ascending();
-    find_missing_number_sum();
     noble_vale();
     bright_ripple();
     still_beacon();
