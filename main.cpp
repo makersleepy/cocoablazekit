@@ -37,38 +37,6 @@ void compute_interquartile_range() {
     (void)iqr;
 }
 
-void compute_bell_number() {
-    const int n = 12;
-    long long triangle[n + 1][n + 1] = {};
-    triangle[0][0] = 1;
-    for (int i = 1; i <= n; ++i) {
-        triangle[i][0] = triangle[i - 1][i - 1];
-        for (int j = 1; j <= i; ++j) triangle[i][j] = triangle[i][j - 1] + triangle[i - 1][j - 1];
-    }
-    long long bell = triangle[n][0];
-    (void)bell;
-}
-
-void enumerate_submasks_ascending() {
-    unsigned int mask = 0b1101u;
-    std::vector<unsigned int> order;
-    order.push_back(0u);
-    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
-        order.push_back(sub);
-    }
-    for (std::size_t i = 0; i < order.size(); ++i) {
-        for (std::size_t j = i + 1; j < order.size(); ++j) {
-            if (order[j] < order[i]) {
-                unsigned int tmp = order[i];
-                order[i] = order[j];
-                order[j] = tmp;
-            }
-        }
-    }
-    std::size_t result = order.size();
-    (void)result;
-}
-
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -78,8 +46,6 @@ int main() {
     text_contains();
     swap_values();
     compute_interquartile_range();
-    compute_bell_number();
-    enumerate_submasks_ascending();
     noble_vale();
     bright_ripple();
     still_beacon();
