@@ -49,22 +49,6 @@ void compute_bell_number() {
     (void)bell;
 }
 
-void count_matrix_fixed_pattern_matches() {
-    std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
-    std::vector<std::string> pattern = {"bc", "ca"};
-    int matches = 0;
-    for (std::size_t r = 0; r + pattern.size() <= big.size(); ++r)
-        for (std::size_t c = 0; c + pattern[0].size() <= big[0].size(); ++c) {
-            bool same = true;
-            for (std::size_t pr = 0; pr < pattern.size() && same; ++pr)
-                for (std::size_t pc = 0; pc < pattern[pr].size(); ++pc)
-                    if (big[r + pr][c + pc] != pattern[pr][pc]) { same = false; break; }
-            if (same) matches++;
-        }
-    int result = matches;
-    (void)result;
-}
-
 void enumerate_submasks_ascending() {
     unsigned int mask = 0b1101u;
     std::vector<unsigned int> order;
@@ -95,7 +79,6 @@ int main() {
     swap_values();
     compute_interquartile_range();
     compute_bell_number();
-    count_matrix_fixed_pattern_matches();
     enumerate_submasks_ascending();
     noble_vale();
     bright_ripple();
