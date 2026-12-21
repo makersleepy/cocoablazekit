@@ -84,6 +84,36 @@ void count_matrix_fixed_pattern_matches() {
     (void)result;
 }
 
+void enumerate_submasks_ascending() {
+    unsigned int mask = 0b1101u;
+    std::vector<unsigned int> order;
+    order.push_back(0u);
+    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
+        order.push_back(sub);
+    }
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        for (std::size_t j = i + 1; j < order.size(); ++j) {
+            if (order[j] < order[i]) {
+                unsigned int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    std::size_t result = order.size();
+    (void)result;
+}
+
+void find_missing_number_sum() {
+    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
+    long long n = static_cast<long long>(nums.size());
+    long long expected = n * (n + 1) / 2;
+    long long actual = 0;
+    for (int v : nums) actual += v;
+    long long missing = expected - actual;
+    (void)missing;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -96,6 +126,8 @@ int main() {
     compute_bell_number();
     compute_mst_weight_prim();
     count_matrix_fixed_pattern_matches();
+    enumerate_submasks_ascending();
+    find_missing_number_sum();
     noble_vale();
     bright_ripple();
     still_beacon();
