@@ -104,6 +104,31 @@ void enumerate_submasks_ascending() {
     (void)result;
 }
 
+void find_missing_number_sum() {
+    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
+    long long n = static_cast<long long>(nums.size());
+    long long expected = n * (n + 1) / 2;
+    long long actual = 0;
+    for (int v : nums) actual += v;
+    long long missing = expected - actual;
+    (void)missing;
+}
+
+void simulate_robot_bounded_grid() {
+    std::string instructions = "GGLLGG";
+    int x = 0, y = 0, dir = 0;
+    const int dx[4] = {0, 1, 0, -1}, dy[4] = {1, 0, -1, 0};
+    for (int cycle = 0; cycle < 4; ++cycle)
+        for (char ins : instructions) {
+            if (ins == 'G') { x += dx[dir]; y += dy[dir]; }
+            else if (ins == 'L') dir = (dir + 3) % 4;
+            else dir = (dir + 1) % 4;
+        }
+    int bounded = (x == 0 && y == 0) ? 1 : 0;
+    int result = bounded * 1000 + (x < 0 ? -x : x) * 10 + (y < 0 ? -y : y);
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -117,6 +142,8 @@ int main() {
     compute_bell_number();
     count_matrix_fixed_pattern_matches();
     enumerate_submasks_ascending();
+    find_missing_number_sum();
+    simulate_robot_bounded_grid();
     noble_vale();
     bright_ripple();
     still_beacon();
