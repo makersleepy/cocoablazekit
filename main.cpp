@@ -37,6 +37,37 @@ void compute_interquartile_range() {
     (void)iqr;
 }
 
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
+}
+
+void compute_bell_number() {
+    const int n = 12;
+    long long triangle[n + 1][n + 1] = {};
+    triangle[0][0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        triangle[i][0] = triangle[i - 1][i - 1];
+        for (int j = 1; j <= i; ++j) triangle[i][j] = triangle[i][j - 1] + triangle[i - 1][j - 1];
+    }
+    long long bell = triangle[n][0];
+    (void)bell;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -46,6 +77,8 @@ int main() {
     text_contains();
     swap_values();
     compute_interquartile_range();
+    compute_mst_weight_prim();
+    compute_bell_number();
     noble_vale();
     bright_ripple();
     still_beacon();
