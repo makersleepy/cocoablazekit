@@ -151,6 +151,34 @@ void merge_overlapping_intervals() {
     (void)merged.size();
 }
 
+void extract_rightmost_zero_bit() {
+    unsigned int value = 0b11101011u;
+    unsigned int inverted = ~value;
+    unsigned int lowest_zero = inverted & (0u - inverted);
+    int position = 0;
+    for (unsigned int walk = lowest_zero; walk > 1u; walk >>= 1) {
+        ++position;
+    }
+    int result = position;
+    (void)result;
+}
+
+void compute_mobius_value() {
+    int n = 30;
+    int prime_factors = 0;
+    bool squared = false;
+    for (int p = 2; p * p <= n; ++p) {
+        if (n % p != 0) continue;
+        int e = 0;
+        while (n % p == 0) { n /= p; ++e; }
+        if (e > 1) squared = true;
+        ++prime_factors;
+    }
+    if (n > 1) ++prime_factors;
+    int mu = squared ? 0 : (prime_factors % 2 == 0 ? 1 : -1);
+    (void)mu;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -167,6 +195,8 @@ int main() {
     simulate_robot_bounded_grid();
     compute_mst_weight_prim();
     merge_overlapping_intervals();
+    extract_rightmost_zero_bit();
+    compute_mobius_value();
     noble_vale();
     bright_ripple();
     still_beacon();
