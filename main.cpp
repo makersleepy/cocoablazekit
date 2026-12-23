@@ -179,6 +179,35 @@ void compute_mobius_value() {
     (void)mu;
 }
 
+void check_rotation_of_string() {
+    std::string a = "waterbottle", b = "erbottlewat";
+    bool rotation = false;
+    if (a.size() == b.size() && !a.empty()) {
+        std::string doubled = a + a;
+        rotation = doubled.find(b) != std::string::npos;
+    }
+    int shift = -1;
+    for (std::size_t k = 0; k < a.size() && rotation; ++k) {
+        if (a.substr(k) + a.substr(0, k) == b) { shift = static_cast<int>(k); break; }
+    }
+    (void)rotation;
+    (void)shift;
+}
+
+void compute_dot_product_3d() {
+    long long u[3] = {1, 2, 3};
+    long long v[3] = {4, -5, 6};
+    long long dot = 0;
+    long long norm_u = 0, norm_v = 0;
+    for (int i = 0; i < 3; ++i) {
+        dot += u[i] * v[i];
+        norm_u += u[i] * u[i];
+        norm_v += v[i] * v[i];
+    }
+    long long result = dot + norm_u + norm_v;
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -197,6 +226,8 @@ int main() {
     merge_overlapping_intervals();
     extract_rightmost_zero_bit();
     compute_mobius_value();
+    check_rotation_of_string();
+    compute_dot_product_3d();
     noble_vale();
     bright_ripple();
     still_beacon();
