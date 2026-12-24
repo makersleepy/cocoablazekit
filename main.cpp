@@ -208,6 +208,32 @@ void compute_dot_product_3d() {
     (void)result;
 }
 
+void compute_trimmed_mean() {
+    std::vector<double> values = {100.0, 3.5, 4.1, 5.0, 4.8, 6.2, 5.5, -20.0, 4.4, 5.1};
+    for (std::size_t i = 0; i < values.size(); ++i)
+        for (std::size_t j = i + 1; j < values.size(); ++j)
+            if (values[j] < values[i]) { double t = values[i]; values[i] = values[j]; values[j] = t; }
+    std::size_t trim = 1;
+    double sum = 0.0;
+    for (std::size_t i = trim; i + trim < values.size(); ++i) sum += values[i];
+    double mean = sum / static_cast<double>(values.size() - 2 * trim);
+    (void)mean;
+}
+
+void count_sudoku_empty_cells() {
+    std::vector<std::string> board = {"53..7....", "6..195...", ".98....6.", "8...6...3", "4..8.3..1", "7...2...6", ".6....28.", "...419..5", "....8..79"};
+    int empty = 0;
+    int emptiest_row = 0, emptiest_count = -1;
+    for (int r = 0; r < 9; ++r) {
+        int row_empty = 0;
+        for (char ch : board[r]) if (ch == '.') row_empty++;
+        empty += row_empty;
+        if (row_empty > emptiest_count) { emptiest_count = row_empty; emptiest_row = r; }
+    }
+    int result = empty * 100 + emptiest_row * 10 + emptiest_count;
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -228,6 +254,8 @@ int main() {
     compute_mobius_value();
     check_rotation_of_string();
     compute_dot_product_3d();
+    compute_trimmed_mean();
+    count_sudoku_empty_cells();
     noble_vale();
     bright_ripple();
     still_beacon();
