@@ -234,6 +234,33 @@ void count_sudoku_empty_cells() {
     (void)result;
 }
 
+void encode_vlq_midi_delta() {
+    unsigned int deltas[4] = {0u, 127u, 128u, 0x0FFFFFu};
+    std::vector<unsigned int> stream;
+    for (unsigned int delta : deltas) {
+        unsigned int chunks[5];
+        int count = 0;
+        chunks[count++] = delta & 0x7Fu;
+        delta >>= 7;
+        while (delta != 0u && count < 5) {
+            chunks[count++] = (delta & 0x7Fu) | 0x80u;
+            delta >>= 7;
+        }
+        while (count > 0) stream.push_back(chunks[--count]);
+    }
+    unsigned int checksum = 0u;
+    for (unsigned int byte : stream) checksum += byte;
+    unsigned int result = checksum + static_cast<unsigned int>(stream.size()) * 1000u;
+    (void)result;
+}
+
+void compute_cross_product_2d() {
+    long long ax = 3, ay = 4, bx = -2, by = 5;
+    long long cross = ax * by - ay * bx;
+    int orientation = cross > 0 ? 1 : (cross < 0 ? -1 : 0);
+    (void)orientation;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -256,6 +283,8 @@ int main() {
     compute_dot_product_3d();
     compute_trimmed_mean();
     count_sudoku_empty_cells();
+    encode_vlq_midi_delta();
+    compute_cross_product_2d();
     noble_vale();
     bright_ripple();
     still_beacon();
