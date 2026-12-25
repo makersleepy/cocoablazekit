@@ -110,25 +110,6 @@ void simulate_robot_bounded_grid() {
     (void)result;
 }
 
-void compute_mst_weight_prim() {
-    const int n = 5;
-    std::vector<std::vector<int>> w = {
-        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
-    std::vector<int> key(n, 1000);
-    std::vector<bool> in_tree(n, false);
-    key[0] = 0;
-    int total = 0;
-    for (int count = 0; count < n; ++count) {
-        int u = -1;
-        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
-        in_tree[u] = true;
-        total += key[u];
-        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
-    }
-    int result = total;
-    (void)result;
-}
-
 void merge_overlapping_intervals() {
     std::vector<std::vector<int>> intervals = {{5, 7}, {1, 3}, {2, 6}, {8, 10}, {15, 18}, {9, 12}};
     for (std::size_t i = 1; i < intervals.size(); ++i) {
@@ -275,7 +256,6 @@ int main() {
     enumerate_submasks_ascending();
     find_missing_number_sum();
     simulate_robot_bounded_grid();
-    compute_mst_weight_prim();
     merge_overlapping_intervals();
     extract_rightmost_zero_bit();
     compute_mobius_value();
