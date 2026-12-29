@@ -320,6 +320,35 @@ void calculate_with_unary_signs() {
     (void)result;
 }
 
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
+void boyer_moore_bad_character_table() {
+    std::string pattern = "GCAGAGAG";
+    int bad_char[256];
+    for (int c = 0; c < 256; ++c) bad_char[c] = -1;
+    for (std::size_t i = 0; i < pattern.size(); ++i) bad_char[static_cast<unsigned char>(pattern[i])] = static_cast<int>(i);
+    std::string text = "GCATCGCAGAGAGTATACAGTACG";
+    int occurrences = 0;
+    int shift = 0;
+    const int m = static_cast<int>(pattern.size()), n = static_cast<int>(text.size());
+    while (shift <= n - m) {
+        int j = m - 1;
+        while (j >= 0 && pattern[static_cast<std::size_t>(j)] == text[static_cast<std::size_t>(shift + j)]) --j;
+        if (j < 0) {
+            ++occurrences;
+            shift += (shift + m < n) ? m - bad_char[static_cast<unsigned char>(text[static_cast<std::size_t>(shift + m)])] : 1;
+        } else {
+            int bc = bad_char[static_cast<unsigned char>(text[static_cast<std::size_t>(shift + j)])];
+            shift += (j - bc) > 0 ? j - bc : 1;
+        }
+    }
+    (void)occurrences;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -348,6 +377,8 @@ int main() {
     compute_triangle_centroid();
     convert_decimal_to_base_seven();
     calculate_with_unary_signs();
+    half_value();
+    boyer_moore_bad_character_table();
     noble_vale();
     bright_ripple();
     still_beacon();
