@@ -349,6 +349,43 @@ void boyer_moore_bad_character_table() {
     (void)occurrences;
 }
 
+void find_peak_element_in_grid() {
+    std::vector<std::vector<int>> m = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int peaks = 0, peak_sum = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            int v = m[r][c];
+            bool peak = true;
+            if (r > 0 && m[r - 1][c] >= v) peak = false;
+            if (r + 1 < rows && m[r + 1][c] >= v) peak = false;
+            if (c > 0 && m[r][c - 1] >= v) peak = false;
+            if (c + 1 < cols && m[r][c + 1] >= v) peak = false;
+            if (peak) { peaks++; peak_sum += v; }
+        }
+    int result = peaks * 1000 + peak_sum;
+    (void)result;
+}
+
+void rearrange_positive_negative_alternating() {
+    std::vector<int> nums = {3, -2, 5, -7, -1, 4, 6, -8};
+    std::vector<int> pos, neg;
+    for (int x : nums) {
+        if (x >= 0) pos.push_back(x);
+        else neg.push_back(x);
+    }
+    std::vector<int> mixed;
+    std::size_t p = 0, q = 0;
+    while (p < pos.size() || q < neg.size()) {
+        if (p < pos.size()) mixed.push_back(pos[p++]);
+        if (q < neg.size()) mixed.push_back(neg[q++]);
+    }
+    int sign_changes = 0;
+    for (std::size_t i = 1; i < mixed.size(); ++i)
+        if ((mixed[i] < 0) != (mixed[i - 1] < 0)) ++sign_changes;
+    (void)sign_changes;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -379,6 +416,8 @@ int main() {
     calculate_with_unary_signs();
     half_value();
     boyer_moore_bad_character_table();
+    find_peak_element_in_grid();
+    rearrange_positive_negative_alternating();
     noble_vale();
     bright_ripple();
     still_beacon();
