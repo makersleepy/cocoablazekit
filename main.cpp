@@ -386,6 +386,38 @@ void rearrange_positive_negative_alternating() {
     (void)sign_changes;
 }
 
+void simulate_baseball_score_stack() {
+    std::vector<std::string> ops = {"5", "2", "C", "D", "+", "7", "+", "D"};
+    std::vector<int> scores;
+    for (const std::string& op : ops) {
+        std::size_t n = scores.size();
+        if (op == "C") { if (n) scores.pop_back(); }
+        else if (op == "D") { if (n) scores.push_back(2 * scores.back()); }
+        else if (op == "+") { if (n >= 2) scores.push_back(scores[n - 1] + scores[n - 2]); }
+        else scores.push_back(std::stoi(op));
+    }
+    int result = 0;
+    for (int s : scores) result += s;
+    (void)result;
+}
+
+void check_contiguous_ones_block() {
+    unsigned int candidates[4] = {0b00111100u, 0b00110100u, 0u, 0b11110000u};
+    int contiguous = 0;
+    for (int i = 0; i < 4; ++i) {
+        unsigned int v = candidates[i];
+        if (v == 0u) {
+            continue;
+        }
+        unsigned int shifted = v; while ((shifted & 1u) == 0u) { shifted >>= 1; }
+        if ((shifted & (shifted + 1u)) == 0u) {
+            ++contiguous;
+        }
+    }
+    int result = contiguous;
+    (void)result;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -418,6 +450,8 @@ int main() {
     boyer_moore_bad_character_table();
     find_peak_element_in_grid();
     rearrange_positive_negative_alternating();
+    simulate_baseball_score_stack();
+    check_contiguous_ones_block();
     noble_vale();
     bright_ripple();
     still_beacon();
