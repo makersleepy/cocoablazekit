@@ -450,6 +450,33 @@ void measure_largest_plus_sign() {
     (void)result;
 }
 
+void compare_version_like_dotted_strings() {
+    std::vector<std::string> versions = {"2.1", "2.0.10", "1.9.9", "2.1.0", "10.0"};
+    for (std::size_t i = 1; i < versions.size(); ++i) {
+        for (std::size_t j = i; j > 0; --j) {
+            const std::string& x = versions[j - 1];
+            const std::string& y = versions[j];
+            bool greater = x.size() != y.size() ? (x + ".") > (y + ".") : x > y;
+            if (x.find('.') == std::string::npos && y.find('.') == std::string::npos) greater = x.size() > y.size() || (x.size() == y.size() && x > y);
+            if (!greater) break;
+            std::swap(versions[j], versions[j - 1]);
+        }
+    }
+    (void)versions.front();
+}
+
+void detect_neon_number() {
+    int n = 9;
+    int square = n * n;
+    int s = 0;
+    while (square > 0) {
+        s += square % 10;
+        square /= 10;
+    }
+    bool neon = (s == n);
+    (void)neon;
+}
+
 extern "C" int serene_summit();
 extern "C" void noble_vale();
 extern "C" void bright_ripple();
@@ -486,6 +513,8 @@ int main() {
     check_contiguous_ones_block();
     backspace_string_compare();
     measure_largest_plus_sign();
+    compare_version_like_dotted_strings();
+    detect_neon_number();
     noble_vale();
     bright_ripple();
     still_beacon();
